@@ -1,0 +1,10 @@
+title: DOOM C
+description: Doom Chocolate Port compiled with native C SDK.
+author: "Antigravity"
+version: v1.2.0
+icon:
+  file: icon.png
+splash:
+  file: splash.png
+category: port
+url: https://github.com/Daft-Freak/32BlitDoom

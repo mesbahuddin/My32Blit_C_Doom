@@ -1,0 +1,4 @@
+assets.c:
+  prefix: asset_
+  doom-data/doom1.wad:
+    name: doom1_wad
