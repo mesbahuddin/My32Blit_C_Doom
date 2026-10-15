@@ -66,27 +66,28 @@ void blit_die(const char *msg) {
 boolean init_wait = true;
 boolean done_init = false;
 
-void init(void) {
+void init(uint32_t time) {
+    (void)time;
     // Set screen mode to Hires Palette (320x240, 256 colors)
     blit_set_screen_mode(BLIT_SCREEN_MODE_HIRES_PALETTE);
 }
 
-void update(uint32_t time) {
+int update(uint32_t time) {
     (void)time;
 
     // Halt logic if we encountered a fatal error or are waiting for the first render
     if (fatal_error[0] != '\0' || init_wait) {
-        return;
+        return 0;
     }
 
     if (setjmp(jump_buffer)) {
-        return;
+        return 0;
     }
 
     if (!done_init) {
         D_DoomMain();
         done_init = true;
-        return;
+        return 0;
     }
 
     TryRunTics();
@@ -95,6 +96,7 @@ void update(uint32_t time) {
     if (players[consoleplayer].mo) {
         S_UpdateSounds(players[consoleplayer].mo);
     }
+    return 0;
 }
 
 void render(uint32_t time) {
